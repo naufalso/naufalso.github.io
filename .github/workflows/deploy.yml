@@ -41,7 +41,7 @@ jobs:
         STATIC_EXPORT=1 bun run build
         rm -f .output/public/_headers
         touch .output/public/.nojekyll
-        for page in index publications/index projects/index cv/index dissertation/index; do
+        for page in index publications/index projects/index cv/index dissertation/index news/index; do
           test -s ".output/public/$page.html" || { echo "missing $page.html"; exit 1; }
         done
     - name: Deploy 🚀

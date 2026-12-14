@@ -14,6 +14,7 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 // Query-string variants such as /publications?topic=security are not prerendered: they would
 // overwrite publications/index.html. The topic filter is applied on the client instead.
 const staticExport = process.env["STATIC_EXPORT"] === "1";
+// /news/ is not a route: public/news/index.html redirects the old archive URL to /#news.
 const staticRoutes = ["/", "/publications", "/projects", "/cv", "/dissertation"];
 
 export default defineConfig({

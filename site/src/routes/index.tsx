@@ -147,7 +147,8 @@ function Index() {
         </div>
       </section>
 
-      <section className="site-section overflow-x-clip">
+      {/* id="news" is a stable anchor: the old /news/ archive URL redirects here (public/news/index.html). */}
+      <section id="news" className="site-section overflow-x-clip">
         <SectionHead k="03" title={pages.home.sections.news} />
         <Timeline />
       </section>
