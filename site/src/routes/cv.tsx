@@ -13,7 +13,7 @@ export const Route = createFileRoute("/cv")({
 function Cv() {
   return (
     <div className="mx-auto max-w-5xl px-5 pb-24 pt-32">
-      <PageTitle title={pages.cv.heading} />
+      <PageTitle eyebrow={pages.cv.eyebrow} title={pages.cv.heading} />
       <div className="mb-14 grid gap-4 sm:grid-cols-2">
         {[{ href: profile.cvFull, label: pages.cv.fullLabel, sub: pages.cv.fullDescription, Icon: FileText }, { href: profile.cvOnePage, label: pages.cv.shortLabel, sub: pages.cv.shortDescription, Icon: FileDown }].map(({ href, label, sub, Icon }, i) => (
           <motion.a key={label} href={href} target="_blank" rel="noreferrer" initial={{ y: 10 }} animate={{ y: 0 }} transition={{ delay: i * 0.1, duration: 0.4 }} whileHover={{ y: -2 }}
@@ -36,7 +36,7 @@ function Cv() {
             <div className="space-y-6">
               {section.entries.map((entry, i) => (
                 <Reveal key={entry.what + entry.when} delay={(i % 4) * 0.05} className="grid gap-2 border-b border-border pb-6 sm:grid-cols-[140px_minmax(0,1fr)]">
-                  <div><p className="text-sm font-medium tabular-nums text-primary">{entry.when}</p>{entry.location && <p className="mt-2 text-xs text-muted-foreground">{entry.location}</p>}</div>
+                  <div><p className="font-mono text-sm text-primary">{entry.when}</p>{entry.location && <p className="mt-2 text-xs text-muted-foreground">{entry.location}</p>}</div>
                   <div className="min-w-0">
                     <h3 className="font-medium text-foreground">{entry.what}</h3>
                     {entry.where && <p className="mt-1 text-base text-muted-foreground">{entry.where}</p>}

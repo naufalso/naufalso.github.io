@@ -31,7 +31,7 @@ Content changes never need layout code. Edit the file, push to `master`, and the
 
 | To change | Edit |
 | --- | --- |
-| Name, role, photo, research statement, CV links, social links | `site/src/content/profile.md` |
+| Name, role, photo, rotating research interests, CV links, social links | `site/src/content/profile.md` |
 | Biography | `site/src/content/about.md` |
 | News | `site/src/content/news.md` (newest first) |
 | Publications | `site/src/content/publications.bib` (`selected = {n}` puts a paper on the home page) |

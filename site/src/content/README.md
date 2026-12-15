@@ -4,7 +4,7 @@ Personal content lives in the Markdown files in this folder, except publications
 
 | File | What to edit |
 | --- | --- |
-| `profile.md` | Name, position, location, one-sentence research statement (shown in the hero), photo, research interests (used in search metadata), CV downloads, dissertation and social links |
+| `profile.md` | Name, position, location, photo, rotating research interests, CV downloads, dissertation and social links |
 | `about.md` | Biography; write normal Markdown below the second `---` line |
 | `directions.md` | Research directions and their related papers |
 | `stats.md` | The four home-page numbers and labels |

@@ -4,20 +4,30 @@ import { ChevronDown, ExternalLink } from "lucide-react";
 import type { Publication } from "@/content/site";
 import { Button } from "@/components/ui/button";
 
-export function PublicationCard({ p }: { p: Publication; index?: number }) {
+export function PublicationCard({ p, index }: { p: Publication; index: number }) {
   const [open, setOpen] = useState(false);
   const authors = p.authors.split("Naufal Suryanto");
   return (
-    <article
+    <motion.article
+      layout
+      initial={{ y: 12 }}
+      whileInView={{ y: 0 }}
+      exit={{ y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.55, delay: (index % 5) * 0.07 }}
       className="group relative grid grid-cols-1 items-start gap-5 rounded-xl border border-border bg-card/60 p-5 transition-colors hover:border-primary/40 sm:grid-cols-[96px_minmax(0,1fr)] sm:p-6"
     >
-      <div
+      <motion.div
+        initial={{ y: 6 }}
+        whileInView={{ y: 0 }}
+        viewport={{ once: true }}
+        transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.15 }}
         className="flex h-16 w-24 items-center justify-center rounded-lg bg-logo-surface p-2 sm:w-full"
       >
         <img src={p.logo} alt={`${p.venue} logo`} loading="lazy" className="max-h-full max-w-full object-contain" />
-      </div>
+      </motion.div>
       <div className="min-w-0">
-        <div className="flex items-center gap-2 text-sm font-semibold text-primary">
+        <div className="flex items-center gap-2 font-mono text-sm uppercase tracking-wider text-primary">
           <span>{p.venue} {p.year}</span>
         </div>
         <h3 className="mt-2 font-display text-xl font-semibold leading-snug text-foreground">{p.title}</h3>
@@ -42,6 +52,6 @@ export function PublicationCard({ p }: { p: Publication; index?: number }) {
           )}
         </AnimatePresence>
       </div>
-    </article>
+    </motion.article>
   );
 }

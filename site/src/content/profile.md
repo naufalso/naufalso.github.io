@@ -2,7 +2,6 @@
 name: Naufal Suryanto
 role: Postdoctoral Fellow · RISys-Lab, Khalifa University
 location: Abu Dhabi, UAE
-statement: I study how AI systems fail under attack and how to make them hold up, from language models for cybersecurity to multimodal video models and camouflage that fools detectors in the physical world.
 photo: https://naufalso.github.io/assets/img/prof_pic.jpg
 taglines:
   - Trustworthy AI
