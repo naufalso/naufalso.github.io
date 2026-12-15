@@ -1,5 +1,8 @@
 name: deploy
 
+# Builds the site in site/ (TanStack Start + React) as static HTML and publishes it to the
+# gh-pages branch. The Jekyll sources at the repository root are no longer built.
+
 on:
   push:
     branches:
@@ -18,35 +21,31 @@ jobs:
   deploy:
     # available images: https://github.com/actions/runner-images#available-images
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
     steps:
     - name: Checkout 🛎️
       uses: actions/checkout@v4
-    - name: Setup Ruby
-      uses: ruby/setup-ruby@v1
+    - name: Setup Bun
+      uses: oven-sh/setup-bun@v2
       with:
-        # Newer runner images only ship the latest patch of each Ruby series,
-        # so pin the series (verified locally with 3.3.6), not a patch version.
-        ruby-version: '3.3'
-        bundler-cache: true
-    - name: Update _config.yml ⚙️
-      uses: fjogeleit/yaml-update-action@v0.13.1
-      with:
-        commitChange: false
-        valueFile: '_config.yml'
-        propertyPath: 'giscus.repo'
-        value: ${{ github.repository }}
-    - name: Install ImageMagick 🖼️
-      # jekyll-imagemagick needs it for the responsive WebP images
-      run: command -v convert || (sudo apt-get update && sudo apt-get install -y --no-install-recommends imagemagick)
-    - name: Install and Build 🔧
+        bun-version: 1.4.4
+    - name: Install 📦
+      run: bun install --frozen-lockfile
+    - name: Test 🧪
+      run: bun run test
+    - name: Build 🔧
+      # STATIC_EXPORT=1 prerenders every route to .output/public/<route>/index.html (see vite.config.ts).
       run: |
-        npm install -g purgecss
-        export JEKYLL_ENV=production
-        bundle exec jekyll build --lsi
-        purgecss -c purgecss.config.js
+        STATIC_EXPORT=1 bun run build
+        rm -f .output/public/_headers
+        touch .output/public/.nojekyll
+        for page in index publications/index projects/index cv/index dissertation/index news/index; do
+          test -s ".output/public/$page.html" || { echo "missing $page.html"; exit 1; }
+        done
     - name: Deploy 🚀
       if: github.event_name != 'pull_request'
       uses: JamesIves/github-pages-deploy-action@v4
       with:
-        folder: _site
-
+        folder: site/.output/public
