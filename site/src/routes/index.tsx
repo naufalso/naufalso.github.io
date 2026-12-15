@@ -25,7 +25,8 @@ function RotatingTagline() {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:inline-flex">
       <span className="relative inline-flex min-h-14 min-w-0 items-center overflow-hidden font-display text-xl italic text-highlight sm:min-h-9 sm:text-2xl">
-        <AnimatePresence mode="wait">
+        {/* initial={false}: the first tagline is visible in the server HTML; only later rotations fade in. */}
+        <AnimatePresence initial={false} mode="wait">
           <motion.span key={i} initial={{ y: 8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -8, opacity: 0 }} transition={{ duration: 0.3 }} className="block">
             {profile.taglines[i]}
           </motion.span>
