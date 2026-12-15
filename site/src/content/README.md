@@ -4,7 +4,7 @@ Personal content lives in the Markdown files in this folder, except publications
 
 | File | What to edit |
 | --- | --- |
-| `profile.md` | Name, position, location, photo, rotating research interests, CV downloads, dissertation and social links |
+| `profile.md` | Name, position, location, one-sentence research statement (shown in the hero), photo, research interests (used in search metadata), CV downloads, dissertation and social links |
 | `about.md` | Biography; write normal Markdown below the second `---` line |
 | `directions.md` | Research directions and their related papers |
 | `stats.md` | The four home-page numbers and labels |
@@ -79,6 +79,6 @@ This is a one-time content sync from the original personal site, not an automati
 
 ## Applying edits
 
-Save changes in Lovable or your connected source repository to update the preview. Publish the updated app when you want changes on the live site. Content is packaged with the site; it does not require a login, database or separate content service.
+Run `bun run dev` in `site/` to preview edits locally. Push to `master` to publish: the deploy workflow tests, builds and deploys the site in about two minutes, and a content error fails the build before anything goes live. Content is packaged with the site; it does not require a login, database or separate content service.
 
 `site.ts` is only the typed adapter. `markdown.ts` validates front matter and `bibtex.ts` reads citations; invalid fields report their source file rather than silently hiding records.
