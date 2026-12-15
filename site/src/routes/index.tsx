@@ -20,38 +20,54 @@ function Hero() {
       {/* The cursor-reactive mesh is the page's one motion moment; everything else stays still. */}
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-65"><HeroMesh /></div>
       <div aria-hidden className="absolute inset-0 bg-hero-vignette" />
-      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-8 px-6 py-12 sm:px-8 md:grid-cols-[minmax(0,1fr)_17rem] md:gap-16 md:py-24">
+      <div className="relative mx-auto grid w-full max-w-7xl gap-8 px-6 py-12 sm:px-8 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-12 lg:py-20">
+        {/* The photo sits in the same rail as the section titles below, so the page has one left edge for content. */}
         <img
           src={profile.photo}
           alt={`Photo of ${profile.name}`}
           fetchPriority="high"
-          width={272}
-          height={272}
-          className="size-24 rounded-full border border-border object-cover md:order-2 md:size-68 md:justify-self-end"
+          width={224}
+          height={224}
+          className="size-24 rounded-full border border-border object-cover lg:size-56"
         />
-        <div className="min-w-0 md:order-1">
-          <h1 className="font-display text-5xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
-            {profile.name}
-          </h1>
-          <p className="mt-4 text-base leading-relaxed text-primary sm:text-lg">
-            {profile.role}, {profile.location}
-          </p>
-          <p className="mt-6 max-w-[40ch] font-display text-xl leading-snug text-foreground/90 sm:text-2xl">
-            {profile.statement}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/publications" className="inline-flex items-center rounded-lg bg-primary px-5 py-2.5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90">
-              {pages.home.researchLink}
-            </Link>
-            <a href={profile.cvFull} className="inline-flex items-center rounded-lg border border-border bg-background/40 px-5 py-2.5 text-base font-medium text-foreground transition-colors hover:border-primary">
-              {pages.home.cvLink}
-            </a>
-            {email && (
-              <a href={email.href} className="inline-flex items-center rounded-lg border border-border bg-background/40 px-5 py-2.5 text-base font-medium text-foreground transition-colors hover:border-primary">
-                {pages.home.emailLink}
+        <div className="grid min-w-0 gap-10 wide:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] wide:gap-16">
+          <div className="min-w-0">
+            <h1 className="font-display text-5xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+              {profile.name}
+            </h1>
+            <p className="mt-4 text-base leading-relaxed text-primary sm:text-lg">
+              {profile.role}, {profile.location}
+            </p>
+            <p className="mt-6 max-w-[44ch] font-display text-xl leading-snug text-foreground/90 sm:text-2xl">
+              {profile.statement}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/publications" className="inline-flex items-center rounded-lg bg-primary px-5 py-2.5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90">
+                {pages.home.researchLink}
+              </Link>
+              <a href={profile.cvFull} className="inline-flex items-center rounded-lg border border-border bg-background/40 px-5 py-2.5 text-base font-medium text-foreground transition-colors hover:border-primary">
+                {pages.home.cvLink}
               </a>
-            )}
+              {email && (
+                <a href={email.href} className="inline-flex items-center rounded-lg border border-border bg-background/40 px-5 py-2.5 text-base font-medium text-foreground transition-colors hover:border-primary">
+                  {pages.home.emailLink}
+                </a>
+              )}
+            </div>
           </div>
+          {/* The three directions expand the statement next to it; they replace the separate section further down. */}
+          <section aria-labelledby="research-title" className="min-w-0 lg:border-t lg:border-border/70 lg:pt-8 wide:border-l wide:border-t-0 wide:pl-10 wide:pt-0">
+            <h2 id="research-title" className="text-sm font-semibold text-muted-foreground">{pages.home.sections.research}</h2>
+            <ul className="mt-4 divide-y divide-border/70 lg:grid lg:grid-cols-3 lg:gap-10 lg:divide-y-0 wide:block wide:divide-y">
+              {directions.map((d) => (
+                <li key={d.title} className="py-4 first:pt-0 last:pb-0 lg:py-0 wide:py-4 wide:first:pt-0 wide:last:pb-0">
+                  <h3 className="font-display text-lg font-semibold text-foreground">{d.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{d.text}</p>
+                  <ul className="mt-2 space-y-0.5 text-sm text-primary">{d.items.map((it) => <li key={it}>{it}</li>)}</ul>
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
       </div>
     </section>
@@ -61,8 +77,9 @@ function Hero() {
 /** Section with its title in a left rail on wide screens, stacked above the content on narrow ones. */
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="site-section grid gap-6 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-12">
-      <h2 id={`${id}-title`} className="font-display text-3xl font-semibold tracking-tight text-foreground lg:text-2xl lg:leading-snug">{title}</h2>
+    <section id={id} aria-labelledby={`${id}-title`} className="site-section grid gap-6 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-12">
+      {/* Titles stay in view while their section scrolls, so the rail never reads as empty space. */}
+      <h2 id={`${id}-title`} className="font-display text-3xl font-semibold tracking-tight text-foreground lg:sticky lg:top-24 lg:self-start lg:text-2xl lg:leading-snug">{title}</h2>
       <div className="min-w-0">{children}</div>
     </section>
   );
@@ -72,9 +89,9 @@ function NewsList({ items }: { items: typeof news }) {
   return (
     <ol className="divide-y divide-border/70">
       {items.map((n) => (
-        <li key={n.date + n.text} className="grid gap-1 py-4 first:pt-0 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:gap-6">
-          <p className="text-sm tabular-nums text-muted-foreground sm:pt-0.5">{n.date}</p>
-          {n.href ? <a href={n.href} target="_blank" rel="noreferrer" className="max-w-[72ch] text-base leading-relaxed text-foreground hover:text-primary">{n.text}</a> : <p className="max-w-[72ch] text-base leading-relaxed text-foreground">{n.text}</p>}
+        <li key={n.date + n.text} className="grid gap-1 py-4 first:pt-0 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:items-baseline sm:gap-6">
+          <p className="text-sm tabular-nums text-muted-foreground">{n.date}</p>
+          {n.href ? <a href={n.href} target="_blank" rel="noreferrer" className="text-base leading-relaxed text-foreground hover:text-primary">{n.text}</a> : <p className="text-base leading-relaxed text-foreground">{n.text}</p>}
         </li>
       ))}
     </ol>
@@ -89,10 +106,11 @@ function Index() {
       <Hero />
 
       <Section id="about" title={pages.home.sections.about}>
+        <div className="grid gap-10 wide:grid-cols-[minmax(0,68ch)_minmax(0,1fr)] wide:gap-16">
         <div className="academic-prose max-w-[68ch] text-base leading-[1.8] text-muted-foreground sm:text-lg">
           <MarkdownText>{about}</MarkdownText>
         </div>
-        <dl aria-label="Research at a glance" className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-border/70 pt-8 sm:grid-cols-4">
+        <dl aria-label="Research at a glance" className="grid grid-cols-2 content-start gap-x-8 gap-y-8 border-t border-border/70 pt-8 sm:grid-cols-4 wide:grid-cols-2 wide:border-l wide:border-t-0 wide:pl-10 wide:pt-1">
           {stats.map((s) => (
             <div key={s.label}>
               <dt className="sr-only">{s.label}</dt>
@@ -102,19 +120,6 @@ function Index() {
             </div>
           ))}
         </dl>
-      </Section>
-
-      <Section id="research" title={pages.home.sections.research}>
-        <div className="grid gap-8 md:grid-cols-3">
-          {directions.map((d) => (
-            <div key={d.title} className="border-t border-primary/40 pt-5">
-              <h3 className="font-display text-xl font-semibold text-foreground">{d.title}</h3>
-              <p className="mt-2 text-base leading-relaxed text-muted-foreground">{d.text}</p>
-              <ul className="mt-4 space-y-1.5 text-base text-primary">
-                {d.items.map((it) => <li key={it}>{it}</li>)}
-              </ul>
-            </div>
-          ))}
         </div>
       </Section>
 
@@ -146,7 +151,7 @@ function Index() {
                 <span className="block font-display text-lg font-semibold text-foreground">{s.role}</span>
                 <span className="text-sm tabular-nums text-muted-foreground">{s.years}</span>
               </dt>
-              <dd className="max-w-[72ch] text-base leading-relaxed text-muted-foreground">{s.detail}</dd>
+              <dd className="text-base leading-relaxed text-muted-foreground sm:pt-0.5">{s.detail}</dd>
             </div>
           ))}
         </dl>

@@ -29,6 +29,11 @@
  * 2. Register it in @theme inline as --color-<name>: var(--<name>)
  */
 
+/* 1400px: the hero and About split into a side column from here up. */
+@theme {
+  --breakpoint-wide: 87.5rem;
+}
+
 @theme inline {
   --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Source Serif 4", ui-serif, Georgia, serif;
