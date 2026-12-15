@@ -39,6 +39,7 @@
   links:
     - label: Paper
       href: https://www.mdpi.com/1424-8220/24/21/6878
+  image: https://naufalso.github.io/assets/img/projects/cipher.jpg
 - name: SPARROW
   subtitle: Pixel-Grounded Video MLLMs
   meta: CVPR 2026 · Co-first author
@@ -119,6 +120,12 @@
       href: https://ieeexplore.ieee.org/abstract/document/10870179/
     - label: Code
       href: https://github.com/naufalso/cityscape-adverse
+  image: https://naufalso.github.io/assets/img/projects/cityscape_rainy.jpg
+  images:
+    - https://naufalso.github.io/assets/img/projects/cityscape_rainy.jpg
+    - https://naufalso.github.io/assets/img/projects/cityscape_autumn.jpg
+    - https://naufalso.github.io/assets/img/projects/cityscape_winter.jpg
+    - https://naufalso.github.io/assets/img/projects/cityscape_sunny.jpg
 - name: Adversarial Manhole
   subtitle: Patch Attack on Depth and Segmentation
   meta: WISA 2024 · First author
@@ -129,6 +136,7 @@
       href: https://link.springer.com/chapter/10.1007/978-981-96-1624-4_23
     - label: Code
       href: https://github.com/naufalso/adversarial-manhole
+  image: https://naufalso.github.io/assets/img/projects/adversarial_manhole.jpg
 - name: MUFKO
   subtitle: Muslim Friendly Korea
   meta: From 2020 · Co-founder

@@ -18,7 +18,7 @@ function Dissertation() {
       <Reveal className="mb-12 rounded-2xl border border-border bg-card/60 p-6 sm:p-8">
         <h2 className="font-display text-2xl font-semibold leading-snug text-foreground sm:text-3xl">{dissertation.title}</h2>
         <p className="mt-3 text-base text-muted-foreground">{dissertation.details}</p>
-        <a href={dissertation.fullText.href} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-1 rounded-full bg-secondary px-3 py-1 text-xs text-secondary-foreground transition-colors hover:bg-primary hover:text-primary-foreground">
+        <a href={dissertation.fullText.href} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-1 rounded-full bg-secondary px-3 py-1 text-sm text-secondary-foreground transition-colors hover:bg-primary hover:text-primary-foreground">
           {dissertation.fullText.label} <ExternalLink className="size-3" />
         </a>
       </Reveal>

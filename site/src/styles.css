@@ -168,6 +168,9 @@
 
 @layer base {
   html { scroll-behavior: smooth; }
+  /* Scale the whole rem-based layout up on large screens: text, spacing and container widths. */
+  @media (min-width: 1280px) { html { font-size: 106.25%; } }
+  @media (min-width: 1600px) { html { font-size: 112.5%; } }
   body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
   section { scroll-margin-top: 6rem; }
   :focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
@@ -175,7 +178,7 @@
 }
 
 @utility site-section {
-  @apply mx-auto max-w-6xl px-6 py-14 sm:px-8 sm:py-16;
+  @apply mx-auto max-w-7xl px-6 py-14 sm:px-8 sm:py-16;
 }
 
 .academic-prose > * + * { margin-top: 1.25rem; }
