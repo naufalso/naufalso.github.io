@@ -14,7 +14,7 @@ export const Route = createFileRoute("/dissertation")({
 function Dissertation() {
   return (
     <div className="mx-auto max-w-4xl px-5 pb-24 pt-32">
-      <PageTitle eyebrow={pages.dissertation.eyebrow} title={pages.dissertation.heading} />
+      <PageTitle title={pages.dissertation.heading} />
       <Reveal className="mb-12 rounded-2xl border border-border bg-card/60 p-6 sm:p-8">
         <h2 className="font-display text-2xl font-semibold leading-snug text-foreground sm:text-3xl">{dissertation.title}</h2>
         <p className="mt-3 text-base text-muted-foreground">{dissertation.details}</p>

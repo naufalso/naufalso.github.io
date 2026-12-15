@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useScroll } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, MapPin, Pause, Play } from "lucide-react";
 import { HeroMesh } from "@/components/site/HeroMesh";
-import { CountUp, Reveal, SplitName, useSiteReducedMotion } from "@/components/site/motion";
+import { CountUp, RiseIn, SplitName, useSiteReducedMotion } from "@/components/site/motion";
 import { PublicationCard } from "@/components/site/PublicationCard";
 import { about, directions, news, pageHead, pages, profile, selectedPublications, service, stats } from "@/content/site";
 import { MarkdownText } from "@/components/site/MarkdownText";
@@ -60,9 +60,9 @@ function Hero() {
             <Link to="/publications" className="group inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90">
               {pages.home.researchLink} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
             </Link>
-            <Link to="/cv" className="inline-flex items-center rounded-lg border border-border bg-background/40 px-5 py-3 text-base font-medium text-foreground transition-colors hover:border-primary">
+            <a href={profile.cvFull} className="inline-flex items-center rounded-lg border border-border bg-background/40 px-5 py-3 text-base font-medium text-foreground transition-colors hover:border-primary">
               {pages.home.cvLink}
-            </Link>
+            </a>
           </motion.div>
         </div>
         <motion.div initial={{ y: 12 }} animate={{ y: 0 }} transition={{ duration: 0.6 }} className="relative mx-auto size-60 md:size-80">
@@ -81,11 +81,11 @@ function Hero() {
 
 function SectionHead({ k, title }: { k: string; title: string }) {
   return (
-    <Reveal className="mb-8 flex items-center gap-4">
+    <RiseIn className="mb-8 flex items-center gap-4">
       <span className="font-mono text-xs text-primary">{k}</span>
       <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{title}</h2>
       <motion.span initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.2 }} className="h-px flex-1 origin-left bg-border" />
-    </Reveal>
+    </RiseIn>
   );
 }
 
@@ -115,16 +115,16 @@ function Index() {
       <section className="site-section">
         <SectionHead k="01" title={pages.home.sections.about} />
         <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
-          <Reveal className="academic-prose min-w-0 text-base leading-[1.8] text-muted-foreground sm:text-lg">
+          <RiseIn className="academic-prose min-w-0 text-base leading-[1.8] text-muted-foreground sm:text-lg">
             <MarkdownText>{about}</MarkdownText>
-          </Reveal>
+          </RiseIn>
           <div role="group" aria-label="Research at a glance" className="grid auto-rows-fr grid-cols-2 gap-3 self-start">
             {stats.map((s, i) => (
-              <Reveal key={s.label} delay={i * 0.06} className="rounded-xl border border-border bg-card/60 p-5">
+              <RiseIn key={s.label} delay={i * 0.06} className="rounded-xl border border-border bg-card/60 p-5">
                 <p className="font-display text-4xl font-semibold leading-tight text-foreground"><CountUp to={s.value} suffix={s.suffix} /></p>
                 <p className="mt-3 text-base leading-relaxed text-muted-foreground">{s.label}</p>
                 {s.note && <p className="mt-3 border-t border-primary/20 pt-3 text-sm font-medium leading-relaxed text-primary">{s.note}</p>}
-              </Reveal>
+              </RiseIn>
             ))}
           </div>
         </div>
@@ -134,7 +134,7 @@ function Index() {
         <SectionHead k="02" title={pages.home.sections.research} />
         <div className="grid gap-6 md:grid-cols-3">
           {directions.map((d, i) => (
-            <Reveal key={d.title} delay={i * 0.12}>
+            <RiseIn key={d.title} delay={i * 0.12}>
               <motion.div whileHover={{ y: -3 }} transition={{ duration: 0.2 }} className="relative h-full rounded-xl border border-border bg-card/60 p-6 transition-colors hover:border-primary/40">
                 <h3 className="font-display text-xl font-semibold text-foreground">{d.title}</h3>
                 <p className="mt-3 text-base leading-relaxed text-muted-foreground">{d.text}</p>
@@ -142,7 +142,7 @@ function Index() {
                   {d.items.map((it) => <li key={it}>→ {it}</li>)}
                 </ul>
               </motion.div>
-            </Reveal>
+            </RiseIn>
           ))}
         </div>
       </section>
@@ -158,14 +158,14 @@ function Index() {
         <div className="space-y-5">
           {selectedPublications.map((p, i) => <PublicationCard key={p.bibkey} p={p} index={i} />)}
         </div>
-        <Reveal className="mt-8">
+        <RiseIn className="mt-8">
           <Link to="/publications" className="group inline-flex items-center gap-2 text-primary">{pages.home.allPublications} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></Link>
-        </Reveal>
+        </RiseIn>
       </section>
 
       <section className="site-section">
         <SectionHead k="05" title={pages.home.sections.service} />
-        <Reveal className="grid gap-4 sm:grid-cols-2">
+        <RiseIn className="grid gap-4 sm:grid-cols-2">
           {service.map((s) => (
             <div key={s.role} className={`rounded-xl border border-border bg-card/60 p-6${s.wide ? " sm:col-span-2" : ""}`}>
               <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
@@ -175,7 +175,7 @@ function Index() {
               <p className="mt-1 text-base leading-relaxed text-muted-foreground">{s.detail}</p>
             </div>
           ))}
-        </Reveal>
+        </RiseIn>
       </section>
     </>
   );
