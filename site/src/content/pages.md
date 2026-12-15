@@ -3,8 +3,8 @@ home:
   title: Naufal Suryanto | Trustworthy and Robust AI
   description: Postdoctoral Fellow at Khalifa University researching LLMs for cybersecurity, multimodal models and adversarial robustness.
   ogDescription: Research on LLM security, multimodal models and physical adversarial robustness.
-  researchLink: Publications
-  cvLink: CV (PDF)
+  researchLink: Read my research
+  cvLink: Download CV
   emailLink: Email
   moreNews: Show earlier news
   allPublications: All publications
