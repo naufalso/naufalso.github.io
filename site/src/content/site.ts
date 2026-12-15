@@ -21,7 +21,7 @@ export type Link = z.infer<typeof linkSchema>;
 export type Topic = z.infer<typeof topicSchema>;
 
 export const profile = readMarkdown(profileSource, z.object({
-  name: text, role: text, location: text, photo: z.url(),
+  name: text, role: text, location: text, statement: text, photo: z.url(),
   taglines: z.array(text).min(1), cvFull: z.url(), cvOnePage: z.url(),
   dissertation: z.url(), socials: z.array(linkSchema),
 }), "profile.md").data;
@@ -77,17 +77,17 @@ export const cvSections = readMarkdown(cvSource, z.array(z.object({
 })), "cv.md").data;
 
 const metadataSchema = z.object({ title: text, description: text, ogDescription: text });
-const pageSchema = metadataSchema.extend({ heading: text, eyebrow: text });
+const pageSchema = metadataSchema.extend({ heading: text });
 export const pages = readMarkdown(pagesSource, z.object({
   home: metadataSchema.extend({
-    researchLink: text, cvLink: text, allPublications: text,
+    researchLink: text, cvLink: text, emailLink: text, moreNews: text, allPublications: text,
     sections: z.object({ about: text, research: text, news: text, publications: text, service: text }),
   }),
   publications: pageSchema.extend({ introduction: text, allLabel: text, topics: z.array(topicSchema).min(1) }),
   projects: pageSchema.extend({ introduction: text }),
   cv: pageSchema.extend({ fullLabel: text, fullDescription: text, shortLabel: text, shortDescription: text }),
   dissertation: pageSchema,
-  navigation: z.object({ home: text, publications: text, projects: text, cv: text, brandStart: text, brandEnd: text }),
+  navigation: z.object({ home: text, publications: text, projects: text, cv: text }),
 }), "pages.md").data;
 
 const dissertationSource_ = readMarkdown(dissertationSource, z.object({

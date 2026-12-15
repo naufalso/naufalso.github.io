@@ -1,45 +1,36 @@
-# Welcome to your Lovable project
+# Site
 
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+The app behind [naufalso.github.io](https://naufalso.github.io). See the [repository README](../README.md) for an overview, the editing table and deployment.
 
 ## Editing content
 
-Edit `src/content/publications.bib` for publications and the Markdown files in [`src/content`](src/content/README.md) for the biography, news, projects, academic service, CV timeline and page text. The guide explains each file and how to add records; no layout changes are required.
+Page content lives in [`src/content`](src/content/README.md): Markdown files with YAML front matter, plus `publications.bib` for publications. The guide explains each file and how to add records; no layout changes are needed.
 
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Commands
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install                      # install dependencies (Bun 1.4+)
+bun run dev                      # http://localhost:8080 with hot reload (add --host 127.0.0.1 if IPv6 is unavailable)
+bun run test                     # Vitest: content, BibTeX and routing tests
+STATIC_EXPORT=1 bun run build    # static pages in .output/public, as deployed
 ```
 
-## Built with
+`bun run build` without `STATIC_EXPORT=1` produces the Cloudflare Worker build that Lovable uses. GitHub Pages needs the static export.
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+## Where things are
 
-## Deploying to GitHub Pages
+| Path | Purpose |
+| --- | --- |
+| `src/routes/` | One file per page. `__root.tsx` holds the document shell, shared metadata and fonts |
+| `src/components/site/` | Header, footer, publication card, hero mesh and motion helpers |
+| `src/components/ui/` | shadcn/ui primitives |
+| `src/content/site.ts` | Reads and validates the content files; page metadata (`pageHead`) and structured data |
+| `src/styles.css` | Color tokens, fonts and shared utilities. The site is dark-only |
+| `public/` | Served as is: `assets/img`, `assets/pdf`, `sitemap.xml`, `robots.txt`, `404.html`, `news/` redirect |
+| `vite.config.ts` | Build config; `staticRoutes` lists the pages prerendered for GitHub Pages |
 
-The `deploy` workflow (`.github/workflows/deploy.yml`) builds this folder as static HTML and publishes `.output/public` to the `gh-pages` branch. To reproduce it locally:
+When you add a route, add its path to `staticRoutes` in `vite.config.ts` and to `public/sitemap.xml`.
 
-```sh
-bun install --frozen-lockfile
-bun run test
-STATIC_EXPORT=1 bun run build   # writes .output/public/<route>/index.html
-```
+## Origin
 
-Images and the CV PDFs are served from `public/assets/`, so their `https://naufalso.github.io/assets/...` URLs keep working. When you add a route, also add it to `staticRoutes` in `vite.config.ts` and to `public/sitemap.xml`.
+The app was generated with [Lovable](https://lovable.dev) in [animated-personal-portfolio](https://github.com/naufalso/animated-personal-portfolio) and copied here. It has diverged since (static export, SEO metadata, the dissertation page and later design changes), so edit it here rather than in Lovable. `AGENTS.md` keeps the project's conventions for coding agents.
