@@ -1,1 +1,0 @@
-import{k as e}from"./index-Dc2EdLEj.js";var t=e();function n({children:e,className:n}){return(0,t.jsx)(`div`,{className:n,children:e})}export{n as t};
