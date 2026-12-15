@@ -25,7 +25,7 @@ function Publications() {
   const list = topic ? publications.filter((p) => p.topic === topic) : publications;
   const years = [...new Set(list.map((p) => p.year))].sort((a, b) => b - a);
   return (
-    <div className="mx-auto max-w-5xl px-5 pb-24 pt-32">
+    <div className="mx-auto max-w-6xl px-5 pb-24 pt-32">
       <PageTitle eyebrow={pages.publications.eyebrow} title={pages.publications.heading}>
         <MarkdownText>{pages.publications.introduction}</MarkdownText>
       </PageTitle>

@@ -16,11 +16,11 @@ export function SiteHeader() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/70 backdrop-blur-md">
       <motion.div style={{ scaleX: x }} className="absolute inset-x-0 bottom-0 h-px origin-left bg-linear-to-r from-primary to-highlight" />
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-8">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-8">
         <Link to="/" className="shrink-0 font-display text-lg font-semibold tracking-tight text-foreground">
           {pages.navigation.brandStart}<span className="text-primary">.</span>{pages.navigation.brandEnd}
         </Link>
-        <nav className="flex min-w-0 items-center gap-1 overflow-x-auto text-sm">
+        <nav className="flex min-w-0 items-center gap-1 overflow-x-auto text-[0.9375rem]">
           {nav.map((n) => (
             <Link key={n.to} to={n.to} activeOptions={{ exact: true, includeSearch: false }}
               className="relative isolate shrink-0 rounded-md px-2 py-2 text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-foreground sm:px-3">
@@ -41,7 +41,7 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="border-t border-border/60 py-10">
-      <div className="mx-auto flex max-w-6xl flex-col gap-5 px-6 text-sm text-muted-foreground sm:px-8 lg:flex-row lg:items-start lg:justify-between">
+      <div className="mx-auto flex max-w-7xl flex-col gap-5 px-6 text-sm text-muted-foreground sm:px-8 lg:flex-row lg:items-start lg:justify-between">
         <p suppressHydrationWarning>© {new Date().getFullYear()} {profile.name} · {profile.location}</p>
         <div className="flex max-w-xl flex-wrap gap-x-4 gap-y-2 lg:justify-end">
           {profile.socials.map((s) => <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="hover:text-primary">{s.label}</a>)}

@@ -45,7 +45,7 @@ function Hero() {
     <section className="relative isolate overflow-hidden border-b border-border/60 pt-14">
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-65"><HeroMesh /></div>
       <div aria-hidden className="absolute inset-0 bg-hero-vignette" />
-      <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-6 pb-20 pt-20 sm:px-8 md:min-h-[620px] md:grid-cols-[minmax(0,1fr)_280px] md:gap-16 md:py-24">
+      <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-6 pb-20 pt-20 sm:px-8 md:min-h-[620px] md:grid-cols-[minmax(0,1fr)_20rem] md:gap-16 md:py-24">
         <div className="min-w-0">
           <motion.p initial={{ x: -8 }} animate={{ x: 0 }} transition={{ duration: 0.4 }} className="max-w-lg text-base font-medium leading-relaxed tracking-wide text-primary">
             {profile.role}
@@ -57,20 +57,20 @@ function Hero() {
             <RotatingTagline />
           </motion.div>
           <motion.div initial={{ y: 8 }} animate={{ y: 0 }} transition={{ duration: 0.4 }} className="mt-8 flex flex-wrap gap-3">
-            <Link to="/publications" className="group inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90">
+            <Link to="/publications" className="group inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90">
               {pages.home.researchLink} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
             </Link>
-            <Link to="/cv" className="inline-flex items-center rounded-lg border border-border bg-background/40 px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-primary">
+            <Link to="/cv" className="inline-flex items-center rounded-lg border border-border bg-background/40 px-5 py-3 text-base font-medium text-foreground transition-colors hover:border-primary">
               {pages.home.cvLink}
             </Link>
           </motion.div>
         </div>
-        <motion.div initial={{ y: 12 }} animate={{ y: 0 }} transition={{ duration: 0.6 }} className="relative mx-auto size-60 md:size-[280px]">
+        <motion.div initial={{ y: 12 }} animate={{ y: 0 }} transition={{ duration: 0.6 }} className="relative mx-auto size-60 md:size-80">
           <div aria-hidden className="absolute -inset-3 rounded-full border border-primary/20" />
           <div className="absolute inset-0 overflow-hidden rounded-full border border-border">
             <img src={profile.photo} alt={`Photo of ${profile.name}`} fetchPriority="high" width={280} height={280} className="size-full object-cover" />
           </div>
-          <span className="absolute -bottom-2 left-1/2 inline-flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full border border-border bg-card px-3 py-1 text-xs text-muted-foreground">
+          <span className="absolute -bottom-2 left-1/2 inline-flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full border border-border bg-card px-3 py-1 text-sm text-muted-foreground">
             <MapPin className="size-3 text-highlight" /> {profile.location}
           </span>
         </motion.div>
@@ -97,9 +97,9 @@ function Timeline() {
       <span aria-hidden className="absolute left-0 top-0 h-full w-px bg-border" />
       <motion.span aria-hidden style={{ scaleY: scrollYProgress }} className="absolute left-0 top-0 h-full w-px origin-top bg-linear-to-b from-primary to-highlight" />
       {news.map((n, i) => (
-        <motion.li key={n.date} initial={{ y: 12 }} whileInView={{ y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.4, delay: i * 0.03 }} className="relative max-w-3xl">
+        <motion.li key={n.date} initial={{ y: 12 }} whileInView={{ y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.4, delay: i * 0.03 }} className="relative max-w-4xl">
           <motion.span aria-hidden initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ type: "spring", delay: 0.2 }} className="absolute -left-[37px] top-1.5 size-3 rounded-full border-2 border-primary bg-background" />
-          <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">{n.date}</p>
+          <p className="font-mono text-sm uppercase tracking-wider text-muted-foreground">{n.date}</p>
           {n.href ? <a href={n.href} target="_blank" rel="noreferrer" className="mt-1 block text-base leading-relaxed text-foreground transition-colors hover:text-primary">{n.text}</a> : <p className="mt-1 text-base leading-relaxed text-foreground">{n.text}</p>}
         </motion.li>
       ))}
@@ -114,7 +114,7 @@ function Index() {
 
       <section className="site-section">
         <SectionHead k="01" title={pages.home.sections.about} />
-        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
+        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
           <Reveal className="academic-prose min-w-0 text-base leading-[1.8] text-muted-foreground sm:text-lg">
             <MarkdownText>{about}</MarkdownText>
           </Reveal>
@@ -170,7 +170,7 @@ function Index() {
             <div key={s.role} className={`rounded-xl border border-border bg-card/60 p-6${s.wide ? " sm:col-span-2" : ""}`}>
               <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                 <p className="font-display text-lg font-semibold text-foreground">{s.role}</p>
-                <span className="shrink-0 font-mono text-xs text-primary">{s.years}</span>
+                <span className="shrink-0 font-mono text-sm text-primary">{s.years}</span>
               </div>
               <p className="mt-1 text-base leading-relaxed text-muted-foreground">{s.detail}</p>
             </div>
