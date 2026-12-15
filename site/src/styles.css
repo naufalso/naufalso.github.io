@@ -32,7 +32,7 @@
 @theme inline {
   --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Source Serif 4", ui-serif, Georgia, serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-mono: ui-monospace, monospace;
   --color-highlight: var(--highlight);
   --color-logo-surface: var(--logo-surface);
   --animate-spin-slow: spin 9s linear infinite;

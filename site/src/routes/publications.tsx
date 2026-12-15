@@ -26,7 +26,7 @@ function Publications() {
   const years = [...new Set(list.map((p) => p.year))].sort((a, b) => b - a);
   return (
     <div className="mx-auto max-w-6xl px-5 pb-24 pt-32">
-      <PageTitle eyebrow={pages.publications.eyebrow} title={pages.publications.heading}>
+      <PageTitle title={pages.publications.heading}>
         <MarkdownText>{pages.publications.introduction}</MarkdownText>
       </PageTitle>
         <div className="mb-10 flex flex-wrap gap-2">
