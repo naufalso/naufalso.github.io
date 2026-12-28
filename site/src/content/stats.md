@@ -6,9 +6,9 @@
 - value: 2
   suffix: ""
   label: Outstanding Reviewer awards
-- value: 2
+- value: 3
   suffix: ""
-  label: Area Chair roles (CVPR, ECCV)
+  label: Area Chair roles (CVPR, ICCV, ECCV)
 - value: 100
   suffix: K+
   label: MUFKO app downloads

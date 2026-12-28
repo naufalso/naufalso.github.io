@@ -10,7 +10,7 @@ describe("Markdown content", () => {
     expect(publications).toHaveLength(22);
     expect(projects).toHaveLength(12);
     expect(cvSections).toHaveLength(6);
-    expect(stats.map((stat) => stat.value)).toEqual([7, 2, 2, 100]);
+    expect(stats.map((stat) => stat.value)).toEqual([7, 2, 3, 100]);
     expect(profile.socials.find((link) => link.label === "Scholar")?.href).toBe("https://scholar.google.com/citations?user=vXEPNi4AAAAJ");
     expect(publications.filter((paper) => paper.topic === "security").map((paper) => paper.bibkey)).toEqual(["li2026kalibench", "suryanto2026redsage", "Pratama_2024_Sensors", "Prihatno_2023_WISA", "Huong_2023_SOICT", "Prihatno_2023_AplSci"]);
   });
