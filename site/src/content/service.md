@@ -1,6 +1,6 @@
 ---
 - role: Area Chair
-  detail: CVPR 2027 · ECCV 2026
+  detail: CVPR 2027 · ICCV 2027 · ECCV 2026
   years: 2026 - 2027
 - role: Outstanding Reviewer
   detail: CVPR 2026 (top 5% of ~17K) · ICCV 2023 (1.8%)

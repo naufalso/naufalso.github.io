@@ -86,7 +86,7 @@
     - when: 2026 - 2027
       what: Area Chair
       details:
-        - CVPR 2027 and ECCV 2026
+        - CVPR 2027, ICCV 2027 and ECCV 2026
     - when: 2022 - now
       what: Reviewer and Program Committee Member
       details:
