@@ -16,6 +16,10 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteFooter, SiteHeader } from "../components/site/Chrome";
 import { pages, profile } from "../content/site";
 
+// Google Analytics 4 property for naufalso.github.io (carried over from the old Jekyll
+// _config.yml). GA4's enhanced measurement records the client-side route changes as page views.
+const GA_MEASUREMENT_ID = "G-05KL8FY12J";
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -106,6 +110,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       // The original NS logo (also in public/favicon.ico at 16 and 32 px).
       { rel: "icon", href: "/favicon.ico", sizes: "any" },
       { rel: "icon", href: "/assets/img/NS_Small.png", type: "image/png", sizes: "32x32" },
+    ],
+    scripts: [
+      { src: `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`, async: true },
+      {
+        children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}');`,
+      },
     ],
   }),
   shellComponent: RootShell,
